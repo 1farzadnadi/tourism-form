@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آفلاین - سامانه گردشگری</title>
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            direction: rtl;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .offline-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        p {
+            margin-bottom: 30px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+        .features {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+        .features li {
+            padding: 5px 0;
+        }
+        button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-icon">📶</div>
+    <h1>شما در حال حاضر آفلاین هستید</h1>
+    <p>سامانه گردشگری به صورت کامل آفلاین کار می‌کند. می‌توانید تمام اطلاعات را وارد و ذخیره کنید.</p>
+    
+    <div class="features">
+        <h3>✅ ویژگی‌های آفلاین:</h3>
+        <ul>
+            <li>ثبت کامل اطلاعات مکان</li>
+            <li>ذخیره عکس‌ها و رسانه</li>
+            <li>موقعیت‌یابی GPS</li>
+            <li>ایجاد فایل خروجی ZIP</li>
+            <li>مدیریت داده‌های ذخیره شده</li>
+        </ul>
+    </div>
+    
+    <p>وقتی به اینترنت متصل شدید، می‌توانید اطلاعات را ارسال کنید.</p>
+    
+    <button onclick="location.reload()">تلاش مجدد</button>
+    
+    <script>
+        // بررسی وضعیت آنلاین/آفلاین
+        window.addEventListener('online', () => {
+            window.location.reload();
+        });
+        
+        // هر 30 ثانیه چک کن
+        setInterval(() => {
+            if (navigator.onLine) {
+                window.location.reload();
+            }
+        }, 30000);
+    </script>
+</body>
+</html>

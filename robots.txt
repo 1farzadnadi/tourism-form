@@ -1,0 +1,24 @@
+# robots.txt برای سامانه گردشگری ایران
+User-agent: *
+Allow: /
+
+# این یک اپلیکیشن PWA آفلاین است
+# نیازی به ایندکس شدن توسط موتورهای جستجو ندارد
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+
+# برای موتورهای جستجو خاص
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 10
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 10
+
+# Sitemap (اختیاری - اگر ندارید می‌توانید حذف کنید)
+Sitemap: https://example.com/sitemap.xml
+
+# اطلاعات تماس (اختیاری)
+# Contact: admin@example.com
